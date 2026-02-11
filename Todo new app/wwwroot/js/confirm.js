@@ -46,3 +46,41 @@ confirmDeleteBtn.addEventListener("click", async () => {
         pendingDelete = { id: null, element: null };
     }
 });
+
+/* ================= ADD CONFIRM ================= */
+confirmAddBtn.addEventListener("click", async () => {
+    const text = addInput.value.trim();
+    if (!text) return alert("Write new task!");
+
+    try {
+        const res = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ Title: text, IsDone: false })
+        });
+
+        if (!res.ok) throw new Error();
+
+        const data = await res.json();
+        const todo = {
+            id: data.id ?? data.Id,
+            title: data.title ?? data.Title,
+            isDone: data.isDone ?? data.IsDone
+        };
+
+        todos.push(todo);
+
+        // Եթե ֆիլտրն անցնում է → ավելացրու UI
+        if (FILTERS[currentFilter](todo)) {
+            list.appendChild(renderTodo(todo));
+        }
+
+        addInput.value = "";       // մաքրենք input-ը
+        addModal.hide();           // փակ modal
+    } catch {
+        alert("Add failed");
+    }
+
+});
+
+    

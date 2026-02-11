@@ -2,7 +2,7 @@
 const API_URL = "https://localhost:7023/api/todo";
 
 /* ================= DOM ================= */
-const input = document.getElementById("todoInput");
+//const input = document.getElementById("todoInput");
 const list = document.getElementById("todoList");
 const template = document.getElementById("todo-template");
 
@@ -15,6 +15,13 @@ const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
 const editModal = new bootstrap.Modal(document.getElementById("editModal"));
 const editInput = document.getElementById("editInput");
 const confirmEditBtn = document.getElementById("confirmEditBtn");
+
+const addModal = new bootstrap.Modal(document.getElementById("addModal"));
+const addInput = document.getElementById("addInput");
+const confirmAddBtn = document.getElementById("confirmAddBtn");
+
+
+
 
 /* ================= STATE ================= */
 let todos = [];
@@ -39,8 +46,15 @@ filterOptions.forEach(btn => {
 });
 
 /* ================= INIT ================= */
-input.addEventListener("keydown", e => {
+/*input.addEventListener("keydown", e => {
     if (e.key === "Enter") addTodo();
+});*/
+
+addInput.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+        confirmAddBtn.click();   // սեղմում ենք Add կոճակը
+    }
 });
+   
 
 window.addEventListener("DOMContentLoaded", loadTodos);

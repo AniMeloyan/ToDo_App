@@ -60,7 +60,7 @@ function renderTodo(todo) {
 }
 
 /* ================= ADD ================= */
-async function addTodo() {
+/*async function addTodo() {
     const text = input.value.trim();
     if (!text) return alert("Write new task!");
 
@@ -90,4 +90,4 @@ async function addTodo() {
     } catch {
         alert("Add failed");
     }
-}
+}*/
