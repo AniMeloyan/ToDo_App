@@ -77,6 +77,7 @@ confirmAddBtn.addEventListener("click", async () => {
 
         addInput.value = "";       // մաքրենք input-ը
         addModal.hide();           // փակ modal
+        addModal.hide();           // փակ modal
     } catch {
         alert("Add failed");
     }
